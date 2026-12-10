@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "victor-agathe-mariage",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-04",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "r2_buckets": [
+    {
+      "binding": "PHOTOS",
+      "bucket_name": "victor-agathe-photos"
+    }
+  ]
+}
