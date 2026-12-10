@@ -70,6 +70,15 @@
       <input id="photo-files" type="file" accept="image/*" multiple>
       <button id="upload" class="gold-button full" type="button">Mettre en ligne</button>
       <p id="upload-status" class="hint"></p>
+      <section class="dashboard" aria-labelledby="dashboard-title">
+        <div class="dashboard-heading"><div><p class="eyebrow dark">SUIVI DU SITE</p><h3 id="dashboard-title">Tableau de bord</h3></div><button id="refresh-stats" class="refresh-button" type="button">Actualiser ↻</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">◉</span><p>Visites totales</p><strong id="stat-total">—</strong></article>
+          <article class="stat-card"><span class="stat-icon">↗</span><p>Visites aujourd'hui</p><strong id="stat-today">—</strong></article>
+          <article class="stat-card"><span class="stat-icon">▧</span><p>Photos publiées</p><strong id="stat-photos">—</strong></article>
+        </div>
+        <p id="stats-updated" class="hint">Les statistiques se mettent à jour à la demande.</p>
+      </section>
       <button id="logout" class="text-button" type="button">Se déconnecter</button>
     </div>
   </dialog>
