@@ -3,14 +3,8 @@
   "name": "victor-agathe-mariage",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-04",
-  "assets": {
-    "directory": "./public",
-    "binding": "ASSETS"
-  },
-  "r2_buckets": [
-    {
-      "binding": "PHOTOS",
-      "bucket_name": "victor-agathe-photos"
-    }
-  ]
+  "assets": {"directory": "./public", "binding": "ASSETS"},
+  "r2_buckets": [{"binding": "PHOTOS", "bucket_name": "victor-agathe-photos"}],
+  "durable_objects": {"bindings": [{"name": "VISITOR_COUNTER", "class_name": "VisitorCounter"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["VisitorCounter"]}]
 }
