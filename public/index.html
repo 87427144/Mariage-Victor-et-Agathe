@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211713">
+  <meta name="description" content="Les souvenirs du mariage de Victor et Agathe — 28 novembre 2026.">
+  <title>Victor & Agathe — Nos souvenirs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav"><a class="brand" href="#">V<span>&</span>A</a><a href="#galerie" class="nav-link">La galerie</a></nav>
+    <div class="hero-content">
+      <p class="eyebrow">UNE UNION • DEUX FAMILLES • UN SOUVENIR</p>
+      <h1>Victor <i>&</i><br>Agathe</h1>
+      <div class="ornament"><span></span> ✦ <span></span></div>
+      <p class="date">28 NOVEMBRE 2026</p>
+      <p class="intro">Bienvenue dans notre album de souvenirs.<br>Consultez et téléchargez gratuitement vos photos préférées.</p>
+      <a class="gold-button" href="#galerie">Découvrir les photos <span>↓</span></a>
+    </div>
+    <div class="hero-bottom">NOS PLUS BEAUX SOUVENIRS</div>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <p class="eyebrow dark">AVEC TOUTE NOTRE GRATITUDE</p>
+      <h2>Une journée gravée<br><em>dans nos cœurs.</em></h2>
+      <p>Chaque sourire, chaque regard et chaque instant partagé a rendu cette célébration inoubliable. Retrouvez ici les images de ces précieux moments et téléchargez vos souvenirs préférés.</p>
+      <div class="small-ornament">✦　✦　✦</div>
+    </section>
+
+    <section class="gallery-section" id="galerie">
+      <div class="section-heading">
+        <div><p class="eyebrow dark">L'ALBUM DU MARIAGE</p><h2>Nos souvenirs</h2></div>
+        <span id="photo-count" class="count">Chargement…</span>
+      </div>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Rechercher une photo…" aria-label="Rechercher une photo">
+        <button id="download-all" class="outline-button" type="button">Télécharger gratuitement toutes les photos</button>
+      </div>
+      <div id="gallery" class="gallery-grid"><div class="empty">Chargement des souvenirs…</div></div>
+      <p class="gallery-note">Tous les téléchargements sont gratuits. Les photos seront mises en ligne progressivement. Revenez découvrir les nouveaux souvenirs.</p>
+    </section>
+
+    <section class="thanks">
+      <p class="eyebrow">VICTOR & AGATHE</p>
+      <h2>Merci d'avoir écrit<br>cette page avec nous.</h2>
+      <p>Avec affection et reconnaissance.</p>
+      <div class="small-ornament">✦</div>
+    </section>
+  </main>
+
+  <footer><span>VICTOR & AGATHE</span><span>28.11.2026</span><span>FAIT AVEC AMOUR</span></footer>
+
+  <button class="admin-fab" id="admin-open" type="button" aria-label="Ouvrir l'administration">⚙</button>
+  <dialog id="admin-dialog">
+    <form method="dialog" class="dialog-top"><div><p class="eyebrow dark">ESPACE PRIVÉ</p><h2>Administration</h2></div><button class="close" aria-label="Fermer">×</button></form>
+    <div id="login-area">
+      <label for="admin-password">Mot de passe administrateur</label>
+      <input id="admin-password" type="password" placeholder="Mot de passe">
+      <button id="login" class="gold-button full" type="button">Se connecter</button>
+      <p class="hint">Le mot de passe est défini lors de la configuration du site.</p>
+    </div>
+    <div id="upload-area" hidden>
+      <label for="photo-files">Sélectionner les photos à publier</label>
+      <input id="photo-files" type="file" accept="image/*" multiple>
+      <button id="upload" class="gold-button full" type="button">Mettre en ligne</button>
+      <p id="upload-status" class="hint"></p>
+      <button id="logout" class="text-button" type="button">Se déconnecter</button>
+    </div>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
