@@ -66,7 +66,23 @@ document.querySelector("#login").addEventListener("click", async () => {
   adminToken = candidate;
   document.querySelector("#login-area").hidden = true;
   document.querySelector("#upload-area").hidden = false;
+  await loadStats();
 });
+
+async function loadStats() {
+  const status = document.querySelector("#stats-updated");
+  status.textContent = "Chargement des statistiques…";
+  try {
+    const response = await fetch("/api/stats", { headers: { Authorization: `Bearer ${adminToken}` } });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Impossible de charger les statistiques.");
+    document.querySelector("#stat-total").textContent = Number(data.totalVisits || 0).toLocaleString("fr-FR");
+    document.querySelector("#stat-today").textContent = Number(data.todayVisits || 0).toLocaleString("fr-FR");
+    document.querySelector("#stat-photos").textContent = Number(data.photos || 0).toLocaleString("fr-FR");
+    status.textContent = `Dernière actualisation : ${new Date().toLocaleString("fr-FR")}`;
+  } catch (error) { status.textContent = error.message; }
+}
+document.querySelector("#refresh-stats").addEventListener("click", loadStats);
 document.querySelector("#upload").addEventListener("click", async () => {
   const files = document.querySelector("#photo-files").files;
   const status = document.querySelector("#upload-status");
@@ -81,6 +97,7 @@ document.querySelector("#upload").addEventListener("click", async () => {
     status.textContent = `${result.uploaded.length} photo(s) mise(s) en ligne.`;
     document.querySelector("#photo-files").value = "";
     await loadPhotos();
+    await loadStats();
   } catch (e) { status.textContent = e.message; }
 });
 document.querySelector("#logout").addEventListener("click", () => {
